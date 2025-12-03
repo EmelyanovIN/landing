@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой сайт</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ---------------- HERO ---------------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #555;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: #007aff;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background: #0060d0;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ---------------- FEATURES GRID ---------------- */
+    .features {
+      margin-top: 40px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .feature {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: 0.25s;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .feature h3 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      text-align: center;
+      color: #777;
+    }
+
+    /* ---------------------------------------------
+       АДАПТИВНОСТЬ (главная часть урока)
+       --------------------------------------------- */
+
+    /* Телефоны (до 600px) */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 15px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .btn {
+        font-size: 16px;
+        padding: 12px 22px;
+      }
+
+      /* Grid автоматически перестроится, но уменьшим отступы */
+      .features {
+        gap: 15px;
+      }
+
+      .feature {
+        padding: 15px;
+      }
+    }
+
+    /* Планшеты (до 900px) */
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Мой первый адаптивный лендинг</h1>
+    <p>Теперь сайт автоматически подстраивается под любой экран: телефон, планшет и компьютер.</p>
+    <a href="#" class="btn">Проверить адаптивность</a>
+  </section>
+
+  <section class="features">
+    <div class="container">
+        <h2>Почему выбирают нас</h2>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <img src="icons/fast.svg" alt="Иконка скорости">
+                <h3>Быстро</h3>
+                <p>Мы выполняем работу в самые короткие сроки без потери качества.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="icons/quality.svg" alt="Иконка качества">
+                <h3>Качественно</h3>
+                <p>Используем современные технологии и проверенные решения.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="icons/support.svg" alt="Поддержка">
+                <h3>Поддержка</h3>
+                <p>Помогаем на всех этапах и остаёмся на связи 24/7.</p>
+            </div>
+
+        </div>
+    </div>
+  </section>
+
+  <!-- Галерея -->
+  <section class="gallery">
+    <h2>Наши работы</h2>
+    <div class="gallery-grid">
+      <img src="img/photo1.jpg" alt="Пример работы 1" class="gallery-item">
+      <img src="img/photo2.jpg" alt="Пример работы 2" class="gallery-item">
+      <img src="img/photo3.jpg" alt="Пример работы 3" class="gallery-item">
+      <img src="img/photo4.jpg" alt="Пример работы 4" class="gallery-item">
+      <img src="img/photo5.jpg" alt="Пример работы 5" class="gallery-item">
+      <img src="img/photo6.jpg" alt="Пример работы 6" class="gallery-item">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="feature">
+      <h3>Авто-перестройка</h3>
+      <p>Grid сам ставит элементы в 1 или 3 колонки, в зависимости от ширины экрана.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Гибкость</h3>
+      <p>Все блоки сжимают шрифт и отступы, чтобы на телефоне всё было читабельно.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Удобство</h3>
+      <p>На смартфоне элементы идут вертикально — как в мобильных приложениях.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © Адаптивный лендинг, 2025
+  </footer>
+
+</div>
+
+<script>
+  // Lightbox логика
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  document.querySelectorAll(".gallery-item").forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  // Закрытие по клику
+  lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+</script>
+
+
+</body>
+</html>
